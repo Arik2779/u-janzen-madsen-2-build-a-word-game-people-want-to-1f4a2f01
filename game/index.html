@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDROP — falling-letter word game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>WORD<span>ROP</span></h1>
+    <p class="tagline">Letters rain down. Steer them. Spell words before the stack hits the top.</p>
+    <div class="top-buttons">
+      <button id="btn-pause" type="button">⏸ Pause</button>
+      <button id="btn-mute" type="button">🔊 Sound on</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" aria-label="Score panel">
+      <h2>Score</h2>
+      <div class="stat-row"><span class="label">Score</span><span class="value" id="score">0</span></div>
+      <div class="stat-row"><span class="label">Time left</span><span class="value" id="time">3:00</span></div>
+      <div class="stat-row"><span class="label">Letters dropped</span><span class="value" id="drops">0</span></div>
+      <div class="stat-row"><span class="label">Words cleared</span><span class="value" id="cleared">0</span></div>
+      <h2 style="margin-top:12px">Next letter</h2>
+      <div><span id="next-letter">?</span><span id="next-note"></span></div>
+      <div><span id="combo" hidden>COMBO x2</span></div>
+      <h2 style="margin-top:12px">Words found</h2>
+      <ul id="words-list"></ul>
+    </section>
+
+    <div class="board-wrap">
+      <canvas id="board" aria-label="WORDROP board: ten columns by fourteen rows of falling letters"></canvas>
+      <div id="popups" aria-hidden="true"></div>
+      <div id="paused" hidden>PAUSED — press P to resume</div>
+
+      <div class="screen" id="screen-start">
+        <h2>WORD<span>ROP</span></h2>
+        <p class="subtitle">The falling-letter word game</p>
+        <div class="howto">
+          <p><strong>How to play:</strong> letters fall one at a time. Steer each letter with
+            <kbd>←</kbd> <kbd>→</kbd>, drop it faster with <kbd>↓</kbd>, slam it down with
+            <kbd>Space</kbd>. Click a column to slide a letter there.</p>
+          <p>When a row holds a real English word of 3+ letters, it flashes, clears and scores.
+            Longer words pay more; rare letters (J, Q, X, Z) pay most.</p>
+          <p class="twist">★ The twist: every 15th letter is GOLDEN — any word cleared with it
+            scores double. Chain clears after the fall and the combo climbs: x2, x3…</p>
+          <p>Round lasts <strong>3 minutes</strong> — or ends when the stack reaches the top.
+            Beat the clock, beat your words.</p>
+        </div>
+        <button class="big-btn" id="btn-start" type="button">▶ START — 3:00</button>
+        <p class="subtitle" style="margin:12px 0 0; font-size:13px">P pauses · M mutes · Enter starts</p>
+      </div>
+
+      <div class="screen" id="screen-over" hidden>
+        <h2>TIME'S UP</h2>
+        <p class="subtitle" id="final-reason">Time ran out.</p>
+        <div class="final-stats">
+          <span class="label">Final score</span><span class="value" id="final-score">0</span>
+          <span class="label">Words found</span><span class="value" id="final-words">0</span>
+          <span class="label">Longest word</span><span class="value" id="final-longest">—</span>
+          <span class="label">Best word</span><span class="value" id="final-best">—</span>
+        </div>
+        <button class="big-btn" id="btn-again" type="button">↻ PLAY AGAIN</button>
+      </div>
+
+      <div class="controls-row">
+        <button id="btn-left" type="button">◀ Left</button>
+        <button id="btn-right" type="button">Right ▶</button>
+        <button id="btn-down" type="button">▼ Drop</button>
+        <button id="btn-slam" type="button">⤓ SLAM</button>
+      </div>
+    </div>
+
+    <section class="panel rules" aria-label="How to play">
+      <h2>How to play</h2>
+      <ul>
+        <li><kbd>←</kbd> <kbd>→</kbd> steer the falling letter</li>
+        <li><kbd>↓</kbd> fast drop · <kbd>Space</kbd> slam</li>
+        <li>Click a column to slide there</li>
+        <li>3+ letter words clear &amp; score</li>
+        <li>Rare letters pay more</li>
+      </ul>
+      <p class="twist">★ Every 15th letter is GOLDEN — a word with it pays double. Chain clears multiply the combo.</p>
+      <p>Scoring: letter values × word-length bonus × combo. A 6-letter word with a golden letter at combo x2 can pay 300+.</p>
+      <p>Round: 3:00 on the clock, or the stack tops out. Words come from a built-in list of 2,400+ common English words — no network, no dictionary download.</p>
+    </section>
+  </main>
+
+  <footer>WORDROP — an original word game. All art and sound are drawn and synthesized in code; nothing loads over the network.</footer>
+</div>
+<p id="status" role="status" aria-live="polite" style="position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
